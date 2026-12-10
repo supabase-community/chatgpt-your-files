@@ -1684,12 +1684,25 @@ If you've been developing the app locally, follow these instructions to deploy y
    npx supabase functions deploy
    ```
 
-1. Deploy to Vercel _(or CDN of your choice - must support Next.js API routes for authentication)_.
+1. Deploy the Next.js app to Vercel, Floo, or another host _(must support Next.js API routes for authentication)_. Supabase stays the backend either way: pgvector, auth, storage, and the Edge Functions from steps 1-5 do not change.
+
+   **Vercel**
 
    - Follow Vercel’s [deploy instructions](https://nextjs.org/docs/app/getting-started/deploying).
    - Be sure to set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for your Supabase project.
 
      You can find these in your [project’s API settings](https://supabase.com/dashboard/project/_/settings/api).
+
+   **Floo**
+
+   [Floo](https://getfloo.com) runs web apps in production, managed by your agent through its [MCP server](https://getfloo.com/docs/guides/mcp) (`https://api.getfloo.com/mcp`, Streamable HTTP, OAuth or an `Authorization: Bearer` Floo API key). Point your agent at this repo and have it deploy the app on Floo with the existing scripts from `package.json` (`npm run build`, then `npm run start`), setting the same two environment variables as the Vercel option:
+
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=<api-url>
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
+   ```
+
+   You can find these in your [project’s API settings](https://supabase.com/dashboard/project/_/settings/api). No code changes are needed: the app still talks to your Supabase project for auth, storage, pgvector search, and the `chat` Edge Function.
 
 ## 📈 Next steps
 
